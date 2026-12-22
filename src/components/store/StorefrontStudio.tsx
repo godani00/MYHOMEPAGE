@@ -555,6 +555,7 @@ export default function StorefrontStudio({
 
   const primary = config.brand.primaryColor || '#0f766e';
   const KAKAO_CHAT_URL = 'https://pf.kakao.com/_xfxbkxaX/chat';
+  const NAVER_BLOG_URL = 'https://blog.naver.com/daifudaniel';
   const layoutStyle: StoreLayoutStyle = config.brand.layoutStyle || 'showroom';
   const photoReviewsEnabled = config.sections.photoReviews?.enabled !== false;
   const communityEnabled = config.sections.community?.enabled !== false;
@@ -1468,6 +1469,14 @@ export default function StorefrontStudio({
                   >
                     <span>{ui.floatingKakao}</span>
                   </a>
+                  <a
+                    href={NAVER_BLOG_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-[#03C75A] px-3 py-1.5 text-xs font-bold text-white transition hover:brightness-95"
+                  >
+                    <span>{ui.floatingBlog}</span>
+                  </a>
                   <button
                     type="button"
                     onClick={() => setCartDrawerOpen(true)}
@@ -1568,6 +1577,14 @@ export default function StorefrontStudio({
                       className="inline-flex items-center gap-1.5 rounded-xl bg-[#FEE500] px-5 py-3 text-xs font-bold text-[#191919] shadow transition hover:brightness-95 sm:text-sm"
                     >
                       <span>{ui.kakaoBtn}</span>
+                    </a>
+                    <a
+                      href={NAVER_BLOG_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#03C75A] px-5 py-3 text-xs font-bold text-white shadow transition hover:brightness-95 sm:text-sm"
+                    >
+                      <span>{ui.blogBtn}</span>
                     </a>
                   </div>
                 </div>
@@ -2744,14 +2761,24 @@ export default function StorefrontStudio({
               <h3 className="mt-1.5 text-base font-bold text-slate-900 sm:text-lg">
                 {ui.faqKakaoTitle}
               </h3>
-              <a
-                href={KAKAO_CHAT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-[#FEE500] px-6 py-3 text-sm font-extrabold text-[#191919] shadow-sm transition hover:-translate-y-0.5 hover:brightness-95"
-              >
-                <span>{ui.faqKakaoCta}</span>
-              </a>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                <a
+                  href={KAKAO_CHAT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FEE500] px-6 py-3 text-sm font-extrabold text-[#191919] shadow-sm transition hover:-translate-y-0.5 hover:brightness-95"
+                >
+                  <span>{ui.faqKakaoCta}</span>
+                </a>
+                <a
+                  href={NAVER_BLOG_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#03C75A] px-6 py-3 text-sm font-extrabold text-white shadow-sm transition hover:-translate-y-0.5 hover:brightness-95"
+                >
+                  <span>{ui.blogBtn}</span>
+                </a>
+              </div>
             </div>
           </section>
         )}
@@ -2819,7 +2846,7 @@ export default function StorefrontStudio({
                     {ui.kakaoBtn}
                   </a>
                   <a
-                    href="https://blog.naver.com/daifudaniel"
+                    href={NAVER_BLOG_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="rounded-lg bg-[#03C75A] px-2.5 py-1 text-[11px] font-bold text-white transition hover:brightness-95"
@@ -3074,7 +3101,7 @@ export default function StorefrontStudio({
             <span>{ui.floatingKakao}</span>
           </a>
           <a
-            href="https://blog.naver.com/daifudaniel"
+            href={NAVER_BLOG_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#03C75A] px-4 py-2.5 text-xs font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-95"
