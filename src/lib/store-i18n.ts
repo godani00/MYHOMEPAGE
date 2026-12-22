@@ -562,7 +562,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       productSectionBadge: 'GODANI SIGNATURE LINEUP',
       productSectionTitle: 'Purpose-Driven Signature Programs',
       productSectionSubtitle:
-        '5 signature themes and 2027 CEO-scouted tours. Reserve online with a deposit or request a 1:1 custom itinerary.',
+        '5 signature themes and 2027 CEO-scouted tours. Book online or request a 1:1 custom itinerary.',
       navLabels: {
         products: 'Tours',
         usp: '3-ZERO',
@@ -583,7 +583,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd1': {
         badge: 'CEO Escorted',
         categoryTag: 'Top Universities',
-        name: '[Deposit] Tokyo Dream Camp — Top University Tour 5 Days',
+        name: 'Tokyo Dream Camp — Top University Tour 5 Days',
         summary: 'UTokyo, Waseda, Keio, Institute of Science Tokyo & Sophia Univ. + 1:1 Career Mentoring',
         description:
           'A motivation-focused tour for elementary to college students to compare global education pathways. Includes student mentoring and 1:1 life coaching by our former academy-director CEO. (Final tour price quoted per group / 3-ZERO guaranteed)',
@@ -591,7 +591,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd2': {
         badge: 'AI & Big Tech',
         categoryTag: 'Top Universities',
-        name: '[Deposit] China AI & Big Tech Future Career Camp 5 Days',
+        name: 'China AI & Big Tech Future Career Camp 5 Days',
         summary: 'Alibaba HQ · Unitree Robotics · Zhejiang Univ. Engineering + Disneyland',
         description:
           'Experience the next decade of AI and robotics firsthand in the field. Directly escorted by the CEO with our 0 Options · 0 Tips · 0 Shopping policy.',
@@ -599,7 +599,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd3': {
         badge: 'Spring 2027 Special',
         categoryTag: 'Classic & Cruise',
-        name: '[Deposit] 2027 Beethoven 200th Anniversary Europe Classic Tour',
+        name: '2027 Beethoven 200th Anniversary Europe Classic Tour',
         summary: 'Vienna Musikverein Golden Hall · Kunsthistorisches Museum · Former KBS Announcer Sung-gon Kang',
         description:
           'Pre-scouted personally by the CEO. Enjoy world-class orchestral performances in Vienna with renowned classical expert Sung-gon Kang. Beginners warmly welcomed.',
@@ -607,7 +607,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd4': {
         badge: 'May 2027 Confirmed',
         categoryTag: 'Classic & Cruise',
-        name: '[Deposit] Northern Japan Adora Mediterranea Cruise 6 Days',
+        name: 'Northern Japan Adora Mediterranea Cruise 6 Days',
         summary: 'May 12–17, 2027 · Hakodate & Aomori Ports · Full CEO Escort',
         description:
           'Discover exotic Hakodate harbor and historic northern Aomori in one seamless cruise journey, personally escorted from start to finish.',
@@ -615,7 +615,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd5': {
         badge: '3-ZERO Premium',
         categoryTag: 'Gourmet & Onsen',
-        name: '[Deposit] Kagoshima Onsen & Summer Hokkaido Gourmet Tour',
+        name: 'Kagoshima Onsen & Summer Hokkaido Gourmet Tour',
         summary: 'Kagoshima Hot Springs (Feb) · Cool Summer Hokkaido 4D3N (Jul, Busan dep.)',
         description:
           'Curated local dining insights from 9 countries visited 10+ times, paired with TCM wellness monitoring for a slow, restorative getaway.',
@@ -623,7 +623,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd6': {
         badge: 'Summer Signature',
         categoryTag: 'Gourmet & Onsen',
-        name: '[Deposit] 2027 Premium Mt. Baekdu 4 Days & Silk Road 9 Days',
+        name: '2027 Premium Mt. Baekdu 4 Days & Silk Road 9 Days',
         summary: 'Mt. Baekdu (Jun–Aug) · Central Asia 3 Countries (Kazakhstan, Kyrgyzstan, Uzbekistan)',
         description:
           'Following 3 successful departures in 2026, 2027 booking is open with 3-ZERO assurance. Private group departures available.',
@@ -631,7 +631,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd7': {
         badge: 'TCM Doctor Care',
         categoryTag: 'Medical & Wellness',
-        name: '[Deposit] Medical & Beauty Wellness · Cochin Authentic Ayurveda VIP',
+        name: 'Medical & Beauty Wellness · Cochin Authentic Ayurveda VIP',
         summary: 'Daily wellness check by TCM-licensed CEO · Verified medical spas & authentic Ayurveda',
         description:
           'Tailored anti-aging and deep stress-relief retreats including personally vetted authentic Ayurveda resorts in Cochin, Kerala.',
@@ -639,7 +639,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd8': {
         badge: '100% Private VIP',
         categoryTag: 'Private Bespoke',
-        name: '[Deposit] Private Luxury Bespoke & K-Culture Exclusive',
+        name: 'Private Luxury Bespoke & K-Culture Exclusive',
         summary: 'Single-group private tour · VIP chauffeur vehicle · Exclusive K-Culture curation',
         description:
           'Completely customized for families, executives, VIP delegations, and inbound guests — dynamically optimized around weather and energy.',
@@ -784,7 +784,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       productSectionBadge: 'GODANI SIGNATURE LINEUP',
       productSectionTitle: '目标清晰的高达尼精选行程',
       productSectionSubtitle:
-        '五大主题线路与2027年代表亲自踩点领队行程。可在线支付定金或1对1咨询定制专属方案。',
+        '五大主题线路与2027年代表亲自踩点领队行程。可在线预订或1对1咨询定制专属方案。',
       navLabels: {
         products: '精选行程',
         usp: '3无·优势',
@@ -805,7 +805,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd1': {
         badge: '代表全程领队',
         categoryTag: '名校·企业探访',
-        name: '[定金] 东京梦想营 · 名校探访 5日',
+        name: '东京梦想营 · 名校探访 5日',
         summary: '东京大学·早稻田·庆应·东京科学大·上智大学 5校参观 + 1对1升学激励辅导',
         description:
           '面向中小学生及大学生的未来愿景探索之旅，通过名校对比与前补习班院长代表的1对1辅导，激发学习动力。(尾款依人数与日程定制报价 / 3无保证)',
@@ -813,7 +813,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd2': {
         badge: 'AI·科技前沿',
         categoryTag: '名校·企业探访',
-        name: '[定金] 中国AI·科技巨头未来职业营 5日',
+        name: '中国AI·科技巨头未来职业营 5日',
         summary: '阿里巴巴总部 · 宇树科技(Unitree) · 浙江大学工学院 + 迪士尼乐园',
         description:
           '实地走进未来十年的AI与机器人产业现场，代表全程亲自领队，严格执行无自费·无小费·无购物3无原则。',
@@ -821,7 +821,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd3': {
         badge: '2027春季特企',
         categoryTag: '古典·邮轮',
-        name: '[定金] 2027贝多芬逝世200周年 欧洲奢华古典音乐之旅',
+        name: '2027贝多芬逝世200周年 欧洲奢华古典音乐之旅',
         summary: '维也纳金色大厅 · 艺术史博物馆 · 前KBS主播姜成坤全程同行讲解',
         description:
           '代表亲自提前踩点维也纳金色大厅与博物馆，携手古典音乐名家姜成坤老师共同欣赏顶级演出，初学者也热烈欢迎。',
@@ -829,7 +829,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd4': {
         badge: '5月出发确认',
         categoryTag: '古典·邮轮',
-        name: '[定金] 日本北部阿朵拉地中海号邮轮 6日',
+        name: '日本北部阿朵拉地中海号邮轮 6日',
         summary: '2027.5.12~17 · 北海道函馆 & 本州最北端青森靠港 · 代表全程领队',
         description:
           '一次邮轮之旅尽享异国港城函馆与日本北部传统名城青森，出发至返程代表亲自贴心陪同。',
@@ -837,7 +837,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd5': {
         badge: '3无高端精选',
         categoryTag: '美食·温泉疗愈',
-        name: '[定金] 鹿儿岛温泉 & 北海道夏季美食疗愈之旅',
+        name: '鹿儿岛温泉 & 北海道夏季美食疗愈之旅',
         summary: '2月九州鹿儿岛温泉 · 7月清爽夏季北海道4天3晚(釜山出发)',
         description:
           '融合代表10次以上深度探访9国的地道美食经验与中医师健康照护，远离购物与赶行程，回归真正休养。',
@@ -845,7 +845,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd6': {
         badge: '夏季王牌',
         categoryTag: '美食·温泉疗愈',
-        name: '[定金] 2027高端长白山天池4日 & 丝绸之路9日',
+        name: '2027高端长白山天池4日 & 丝绸之路9日',
         summary: '长白山天池(6~8月) · 中亚三国(哈萨克斯坦·吉尔吉斯斯坦·乌兹别克斯坦)',
         description:
           '继2026年3期圆满成团后开启2027年招募！全程3无保证，支持家庭与团体独立成团定制。',
@@ -853,7 +853,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd7': {
         badge: '中医师照护',
         categoryTag: '医疗·康养',
-        name: '[定金] 医疗美容康养 · 印度科钦正宗阿育吠陀VIP',
+        name: '医疗美容康养 · 印度科钦正宗阿育吠陀VIP',
         summary: '中医师资质代表全程监测身心状态 · 严选高端疗愈中心与正宗阿育吠陀',
         description:
           '专为注重身心解压与抗衰保养的VIP贵宾定制，直连代表亲自考察的印度喀拉拉邦正宗阿育吠陀机构。',
@@ -861,7 +861,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd8': {
         badge: '100%独立VIP',
         categoryTag: '私人·高端定制',
-        name: '[定金] 私人奢华定制 & K-Culture尊享之旅',
+        name: '私人奢华定制 & K-Culture尊享之旅',
         summary: '仅限一团100%私密独立 · VIP专属礼宾用车 · 访韩贵宾K-Culture定制',
         description:
           '为家庭聚会、企业CEO、VIP商务团及海外贵宾提供专属策划、礼宾、讲解与健康照护，灵活适配天气与体能。',
@@ -1006,7 +1006,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       productSectionBadge: 'GODANI SIGNATURE LINEUP',
       productSectionTitle: '目的が明確なゴダニツアー代表プログラム',
       productSectionSubtitle:
-        '5大目的テーマと2027年代表直接下見・添乗ツアー。予約金決済または1:1相談でオーダーメイド日程を始められます。',
+        '5大目的テーマと2027年代表直接下見・添乗ツアー。オンライン予約または1:1相談でオーダーメイド日程を始められます。',
       navLabels: {
         products: 'ツアー一覧',
         usp: '3無・特長',
@@ -1027,7 +1027,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd1': {
         badge: '代表直接添乗',
         categoryTag: '名門大・企業探訪',
-        name: '[予約金] 東京ドリームキャンプ 名門大探訪 5日間',
+        name: '東京ドリームキャンプ 名門大探訪 5日間',
         summary: '東大・早稲田・慶應・東京科学大・上智大 5校キャンパスツアー + 1:1進路メンタリング',
         description:
           '小中高大学生向けのモチベーション向上プログラム。現地学生との交流や元塾長代表による1:1コーチングを実施します。(最終代金は個別見積 / 3無保証)',
@@ -1035,7 +1035,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd2': {
         badge: 'AI・ビッグテック',
         categoryTag: '名門大・企業探訪',
-        name: '[予約金] 中国AI・ビッグテック未来進路キャンプ 5日間',
+        name: '中国AI・ビッグテック未来進路キャンプ 5日間',
         summary: 'アリババ本社 · ロボット企業Unitree · 浙江大工学部 + ディズニーランド',
         description:
           '10年後のAI・ロボット産業を現場で体感する特別進路キャンプ。代表直接添乗・3無ポリシー適用。',
@@ -1043,7 +1043,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd3': {
         badge: '2027年春特別企画',
         categoryTag: 'クラシック・クルーズ',
-        name: '[予約金] 2027 ベートーヴェン没後200周年 欧州名品クラシックツアー',
+        name: '2027 ベートーヴェン没後200周年 欧州名品クラシックツアー',
         summary: 'ウィーン楽友協会黄金ホール · 美術史美術館 · 元KBSアナウンサー姜成坤氏同行解説',
         description:
           '代表が直接下見した黄金ホールと世界的名演をクラシック専門家と共に鑑賞。初心者の方も大歓迎です。',
@@ -1051,7 +1051,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd4': {
         badge: '2027年5月催行',
         categoryTag: 'クラシック・クルーズ',
-        name: '[予約金] 北日本アドラ・メディテラニア号クルーズ 6日間',
+        name: '北日本アドラ・メディテラニア号クルーズ 6日間',
         summary: '2027.5.12~17 · 函館＆青森寄港 · 代表全日程直接添乗',
         description:
           '異国情緒あふれる函館と歴史深い青森を一度のクルーズで満喫。出発から帰国まで代表が同行します。',
@@ -1059,7 +1059,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd5': {
         badge: '3無プレミアム',
         categoryTag: '美食・温泉ヒーリング',
-        name: '[予約金] 鹿児島温泉＆夏北海道 美食ヒーリングツアー',
+        name: '鹿児島温泉＆夏北海道 美食ヒーリングツアー',
         summary: '鹿児島温泉(2月) · 涼しい夏の北海道3泊4日(7月 釜山発)',
         description:
           '10回以上訪れた9ヵ国のローカル美食と中医師代表の体調ケアを組み合わせたスロートラベルです。',
@@ -1067,7 +1067,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd6': {
         badge: '夏シグネチャー',
         categoryTag: '美食・温泉ヒーリング',
-        name: '[予約金] 2027 プレミアム白頭山4日間＆シルクロード9日間',
+        name: '2027 プレミアム白頭山4日間＆シルクロード9日間',
         summary: '白頭山天池(6~8月) · 中央アジア3ヵ国(カザフ・キルギス・ウズベク)',
         description:
           '2026年3回成功開催に続き2027年募集開始！3無保証で、ご家族・団体貸切の個別手配も可能です。',
@@ -1075,7 +1075,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd7': {
         badge: '中医師代表ケア',
         categoryTag: 'メディカル・ウェルネス',
-        name: '[予約金] メディカル＆ビューティー · インド・コチン正統アーユルヴェーダVIP',
+        name: 'メディカル＆ビューティー · インド・コチン正統アーユルヴェーダVIP',
         summary: '中医師資格代表の全日程体調チェック · 厳選スパ＆正統アーユルヴェーダ',
         description:
           '深い休息とアンチエイジングを求めるVVIP向け。代表が直接視察した信頼できる施設のみ連携します。',
@@ -1083,7 +1083,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
       'prod-gd8': {
         badge: '100%貸切VIP',
         categoryTag: 'プライベート・個別',
-        name: '[予約金] プライベートラグジュアリー＆K-Cultureエクスクルーシブ',
+        name: 'プライベートラグジュアリー＆K-Cultureエクスクルーシブ',
         summary: '1組限定の完全プライベート · VIP専用車 · 訪韓VIP向けK-カルチャー',
         description:
           'ご家族・企業CEO・ビジネスVIP向けに企画・儀典・ガイド・健康ケアを代表が100%直接担当します。',

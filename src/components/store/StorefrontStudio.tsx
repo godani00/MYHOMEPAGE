@@ -1104,7 +1104,7 @@ export default function StorefrontStudio({
                             </span>
                           )}
                           <span className="text-sm font-semibold text-slate-950">
-                            {prod.price.toLocaleString()}원
+                            {prod.price.toLocaleString()}{ui.currencySuffix}{prod.priceSuffix || ''}
                           </span>
                           {prod.originalPrice > prod.price && (
                             <span className="text-[11px] text-slate-400 line-through">
@@ -1416,7 +1416,7 @@ export default function StorefrontStudio({
                             </span>
                           )}
                           <span className="text-base font-semibold text-slate-900">
-                            {prod.price.toLocaleString()}원
+                            {prod.price.toLocaleString()}{ui.currencySuffix}{prod.priceSuffix || ''}
                           </span>
                           {prod.originalPrice > prod.price && (
                             <span className="text-xs text-slate-400 line-through">
@@ -1745,7 +1745,7 @@ export default function StorefrontStudio({
                                 </span>
                               )}
                               <span className="text-lg font-semibold text-slate-900">
-                                {prod.price.toLocaleString()}{ui.currencySuffix}
+                                {prod.price.toLocaleString()}{ui.currencySuffix}{prod.priceSuffix || ''}
                               </span>
                             </div>
                           </div>
@@ -2045,7 +2045,7 @@ export default function StorefrontStudio({
                             </span>
                           )}
                           <span className="text-base font-semibold text-stone-900">
-                            ₩{prod.price.toLocaleString()}
+                            ₩{prod.price.toLocaleString()}{prod.priceSuffix || ''}
                           </span>
                         </div>
                         <div className="grid grid-cols-2 gap-1.5">
@@ -2371,7 +2371,7 @@ export default function StorefrontStudio({
                                 </span>
                               )}
                               <span className="text-2xl font-semibold text-slate-900">
-                                {prod.price.toLocaleString()}원
+                                {prod.price.toLocaleString()}{ui.currencySuffix}{prod.priceSuffix || ''}
                               </span>
                             </div>
                           </div>

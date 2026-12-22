@@ -7,6 +7,7 @@ export interface ProductItem {
   description: string;
   originalPrice: number;
   price: number;
+  priceSuffix?: string;
   imageUrl: string;
   inStock: boolean;
 }
