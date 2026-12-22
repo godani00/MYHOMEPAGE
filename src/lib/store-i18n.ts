@@ -679,7 +679,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
         },
         {
           title: 'TCM Health Care & Education Mentoring',
-          desc: 'Continuous physical-condition care plus visionary career mentoring drawn from experience as a former academy director.',
+          desc: 'Attentive wellness care monitoring your health throughout the entire journey, alongside powerful motivation for growing students through US & Japan top university tours.',
         },
       ],
     },
@@ -901,7 +901,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
         },
         {
           title: '中医师健康照护 & 院长级升学辅导',
-          desc: '全程关注旅伴身体状态与节奏，并为青少年提供启发未来的名校激励辅导。',
+          desc: '全程细心照护您的健康康养服务，并为成长中的孩子通过美·日名校探访带来强大动力。',
         },
       ],
     },
@@ -1123,7 +1123,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
         },
         {
           title: '中医師の健康ケア＆元塾長の進路メンタリング',
-          desc: '全日程の体調・ペースに配慮した安心ケアと、お子様の未来を拓く動機付けコーチングを提供します。',
+          desc: '全日程きめ細かく健康を見守るウェルネスケアと、成長期のお子様へ米・日名門大ツアーを通じた力強い動機付けをともに提供します。',
         },
       ],
     },
