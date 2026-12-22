@@ -25,6 +25,7 @@ import {
   Search,
   UserCheck,
   LogOut,
+  Menu,
 } from 'lucide-react';
 import { StoreConfig, ProductItem, StoreLayoutStyle, CustomerProfile } from '@/types/store';
 import {
@@ -71,6 +72,7 @@ export default function StorefrontStudio({
   const drawerOpen = Boolean(onToggleStudioDrawer && studioDrawerOpen);
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
   const [registerModalOpen, setRegisterModalOpen] = useState<boolean>(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [myPageModalOpen, setMyPageModalOpen] = useState<boolean>(false);
   const [myPageInitialView, setMyPageInitialView] = useState<'login' | 'forgot' | 'benefits' | 'password'>('login');
   const [customerSession, setCustomerSession] = useState<CustomerProfile | null>(null);
@@ -88,13 +90,27 @@ export default function StorefrontStudio({
   }, []);
 
   useEffect(() => {
-    try {
-      localStorage.setItem('godani_lang_v1', lang);
-    } catch { }
     if (typeof document !== 'undefined') {
       document.documentElement.lang = lang;
     }
+    try {
+      localStorage.setItem('godani_lang_v1', lang);
+    } catch { }
   }, [lang]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     fetch('/api/customer-auth', { cache: 'no-store' })
@@ -556,7 +572,31 @@ export default function StorefrontStudio({
   const primary = config.brand.primaryColor || '#0f766e';
   const KAKAO_CHAT_URL = 'https://pf.kakao.com/_xfxbkxaX/chat';
   const NAVER_BLOG_URL = 'https://blog.naver.com/daifudaniel';
+  const PHONE_TEL_URL = `tel:${(config.company.phone || '010-2173-2707').replace(/[^0-9+]/g, '')}`;
   const layoutStyle: StoreLayoutStyle = config.brand.layoutStyle || 'showroom';
+
+  const renderMobileMenuControls = (shape: 'rounded-lg' | 'rounded-full' = 'rounded-lg') => (
+    <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
+      <button
+        type="button"
+        onClick={() => setCartDrawerOpen(true)}
+        aria-label={ui.cartTitle(totalCartCount)}
+        className={`relative inline-flex h-10 items-center gap-1 border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 ${shape}`}
+      >
+        <ShoppingCart className="h-4 w-4 shrink-0" />
+        <span>{totalCartCount}</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => setMobileMenuOpen(true)}
+        aria-label={ui.menuOpen}
+        aria-expanded={mobileMenuOpen}
+        className={`inline-flex h-10 w-10 items-center justify-center border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 ${shape}`}
+      >
+        <Menu className="h-5 w-5" />
+      </button>
+    </div>
+  );
 
   const renderHeaderQuickLinks = (shape: 'rounded-lg' | 'rounded-full') => (
     <>
@@ -710,15 +750,15 @@ export default function StorefrontStudio({
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <div className="relative flex items-center">
+        <div className="flex w-full flex-wrap items-center gap-2 text-xs sm:w-auto">
+          <div className="relative flex w-full items-center sm:w-auto">
             <Search className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-slate-400" />
             <input
               type="text"
               value={productSearchQuery}
               onChange={(e) => setProductSearchQuery(e.target.value)}
               placeholder={ui.searchPlaceholder}
-              className="w-44 rounded-xl border border-slate-200 bg-white py-1.5 pl-8 pr-7 text-xs text-slate-700 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none sm:w-52"
+              className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-8 pr-7 text-base text-slate-700 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none sm:w-52 sm:py-1.5 sm:text-xs"
             />
             {productSearchQuery && (
               <button
@@ -787,12 +827,12 @@ export default function StorefrontStudio({
 
   const pageWrapperClass =
     layoutStyle === 'editorial'
-      ? 'min-h-screen bg-[#F6F3EC] text-[#231F20]'
+      ? 'min-h-screen overflow-x-clip bg-[#F6F3EC] text-[#231F20]'
       : layoutStyle === 'showroom'
-        ? 'min-h-screen bg-[#F5F7FA] text-slate-900'
+        ? 'min-h-screen overflow-x-clip bg-[#F5F7FA] text-slate-900'
         : layoutStyle === 'beauty'
-          ? 'min-h-screen bg-[#FAF9F6] text-slate-900'
-          : 'min-h-screen bg-white text-slate-900';
+          ? 'min-h-screen overflow-x-clip bg-[#FAF9F6] text-slate-900'
+          : 'min-h-screen overflow-x-clip bg-white text-slate-900';
 
   return (
     <div className={pageWrapperClass}>
@@ -878,7 +918,7 @@ export default function StorefrontStudio({
                   )}
                 </div>
 
-                <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
+                <div className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap lg:flex">
                   {renderLanguageSwitcher('minimal')}
                   {renderHeaderQuickLinks('rounded-full')}
                   {renderAuthHeaderButtons('minimal')}
@@ -909,6 +949,7 @@ export default function StorefrontStudio({
                     </>
                   )}
                 </div>
+                {renderMobileMenuControls('rounded-full')}
               </div>
             </header>
 
@@ -1026,7 +1067,7 @@ export default function StorefrontStudio({
 
               {renderProductFilterBar()}
 
-              <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
                 {filteredProducts.map((prod, idx) => {
                   const prodNo = getProductNumber(prod.id, idx);
                   const discountRate =
@@ -1200,7 +1241,7 @@ export default function StorefrontStudio({
                   'hover:text-slate-950'
                 )}
 
-                <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
+                <div className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap lg:flex">
                   {renderLanguageSwitcher('beauty')}
                   {renderHeaderQuickLinks('rounded-full')}
                   <button
@@ -1231,6 +1272,7 @@ export default function StorefrontStudio({
                     </>
                   )}
                 </div>
+                {renderMobileMenuControls('rounded-full')}
               </div>
             </header>
 
@@ -1482,13 +1524,13 @@ export default function StorefrontStudio({
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span
                           id="field-brand-name"
-                          className="truncate text-lg font-semibold tracking-tight text-slate-900"
+                          className="truncate text-base font-semibold tracking-tight text-slate-900 sm:text-lg"
                         >
                           {config.brand.name}
                         </span>
                         <span
                           id="field-brand-category"
-                          className="shrink-0 whitespace-nowrap rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+                          className="hidden shrink-0 whitespace-nowrap rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 sm:inline-block"
                         >
                           {config.brand.category}
                         </span>
@@ -1505,7 +1547,7 @@ export default function StorefrontStudio({
                   </a>
                 </div>
 
-                <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5 whitespace-nowrap">
+                <div className="hidden shrink-0 flex-wrap items-center justify-end gap-1.5 whitespace-nowrap lg:flex">
                   {renderLanguageSwitcher('classic')}
                   {renderHeaderQuickLinks('rounded-lg')}
                   <button
@@ -1536,9 +1578,10 @@ export default function StorefrontStudio({
                     </>
                   )}
                 </div>
+                {renderMobileMenuControls('rounded-lg')}
               </div>
 
-              <div className="border-t border-slate-100 bg-white">
+              <div className="hidden border-t border-slate-100 bg-white lg:block">
                 {renderHeaderNav(
                   'mx-auto flex max-w-6xl items-center gap-6 overflow-x-auto px-4 py-2.5 text-xs font-semibold text-slate-700 sm:px-6 sm:text-sm',
                   'shrink-0 pb-1 hover:text-slate-950'
@@ -1564,7 +1607,7 @@ export default function StorefrontStudio({
                       'linear-gradient(90deg, rgba(15, 23, 42, 0.84) 0%, rgba(15, 23, 42, 0.56) 50%, rgba(15, 23, 42, 0.12) 100%)',
                   }}
                 />
-                <div className="relative px-6 py-14 sm:px-12 sm:py-20">
+                <div className="relative px-5 py-10 sm:px-12 sm:py-20">
                   <div className="mb-2">
                     <StudioIndexBadge
                       show={showIndexBadge}
@@ -1830,7 +1873,7 @@ export default function StorefrontStudio({
                   )}
                 </div>
 
-                <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
+                <div className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap lg:flex">
                   {renderLanguageSwitcher('editorial')}
                   {renderHeaderQuickLinks('rounded-full')}
                   <button
@@ -1861,6 +1904,7 @@ export default function StorefrontStudio({
                     </>
                   )}
                 </div>
+                {renderMobileMenuControls('rounded-full')}
               </div>
             </header>
 
@@ -2134,7 +2178,7 @@ export default function StorefrontStudio({
                   'hover:text-slate-950'
                 )}
 
-                <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
+                <div className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap lg:flex">
                   {renderLanguageSwitcher('showroom')}
                   {renderHeaderQuickLinks('rounded-full')}
                   <button
@@ -2165,6 +2209,7 @@ export default function StorefrontStudio({
                     </>
                   )}
                 </div>
+                {renderMobileMenuControls('rounded-full')}
               </div>
             </header>
 
@@ -2486,7 +2531,29 @@ export default function StorefrontStudio({
                 </span>
               </div>
 
-              <div className="overflow-x-auto">
+              {/* 모바일 전용 카드형 비교 리스트 (가로 스크롤 제거) */}
+              <div className="divide-y divide-slate-200 sm:hidden">
+                {ui.compareRows.map(([label, normal, godani]) => (
+                  <div key={label} className="space-y-1.5 px-4 py-3.5">
+                    <p className="text-xs font-bold text-slate-900">{label}</p>
+                    <div className="grid grid-cols-1 gap-1.5 text-xs">
+                      <div className="rounded-lg bg-slate-50 px-3 py-2 text-slate-500">
+                        <span className="font-semibold text-slate-600">{ui.colNormal}: </span>
+                        {normal}
+                      </div>
+                      <div
+                        className="rounded-lg px-3 py-2 font-semibold text-slate-900"
+                        style={{ backgroundColor: `${primary}12` }}
+                      >
+                        <span className="font-bold" style={{ color: primary }}>{ui.colGodani}: </span>
+                        {godani}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="hidden overflow-x-auto sm:block">
                 <table className="w-full min-w-[560px] text-left text-xs sm:text-sm">
                   <thead>
                     <tr className="border-b border-slate-200 bg-slate-50 text-slate-600">
@@ -2806,7 +2873,7 @@ export default function StorefrontStudio({
         {/* 6-1. 하단 사업자 푸터 */}
         <footer
           id="footer"
-          className={`border-t py-12 text-xs ${layoutStyle === 'editorial'
+          className={`border-t pt-12 pb-28 text-xs sm:pb-12 ${layoutStyle === 'editorial'
             ? 'border-stone-300 bg-[#EAE6DC] text-stone-600'
             : 'border-slate-200 bg-white text-slate-500'
             }`}
@@ -2844,12 +2911,13 @@ export default function StorefrontStudio({
               <div className="space-y-2 sm:text-right">
                 <p className="text-xs font-semibold text-slate-700">{ui.csTitle}</p>
                 {config.company.phone && (
-                  <p
+                  <a
                     id="field-footer-phone"
-                    className="flex items-center gap-1.5 text-lg font-semibold text-slate-900 sm:justify-end"
+                    href={PHONE_TEL_URL}
+                    className="flex items-center gap-1.5 text-lg font-semibold text-slate-900 hover:underline sm:justify-end"
                   >
                     <Phone className="h-4 w-4" /> {config.company.phone}
-                  </p>
+                  </a>
                 )}
                 {config.company.instagram && (
                   <p id="field-footer-instagram" className="opacity-70">
@@ -3021,9 +3089,216 @@ export default function StorefrontStudio({
         </div>
       )}
 
+      {/* 모바일 햄버거 메뉴 슬라이드 드로어 */}
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-xs lg:hidden"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={config.brand.name}
+            className="flex h-[100dvh] w-[86vw] max-w-xs flex-col bg-white text-slate-900 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+              <span className="truncate text-sm font-bold text-slate-900">{config.brand.name}</span>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label={ui.menuClose}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+              {/* 언어 선택 */}
+              <div>
+                <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  {ui.languageLabel}
+                </p>
+                <div className="grid grid-cols-4 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
+                  {STORE_LANG_OPTIONS.map((opt) => {
+                    const active = lang === opt.code;
+                    return (
+                      <button
+                        key={opt.code}
+                        type="button"
+                        onClick={() => setLang(opt.code)}
+                        className={`rounded-lg py-2 text-xs font-bold transition ${
+                          active ? 'text-white shadow-xs' : 'text-slate-600 hover:bg-white/70'
+                        }`}
+                        style={active ? { backgroundColor: primary } : undefined}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 메뉴 이동 */}
+              <nav className="flex flex-col divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-slate-50/60">
+                <a
+                  href="#products"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-4 py-3.5 text-sm font-semibold text-slate-800 hover:bg-white"
+                >
+                  {navProductsLabel}
+                </a>
+                {config.sections.usp.enabled && (
+                  <a
+                    href="#usp"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="px-4 py-3.5 text-sm font-semibold text-slate-800 hover:bg-white"
+                  >
+                    {navUspLabel}
+                  </a>
+                )}
+                {config.sections.about.enabled && (
+                  <a
+                    href="#about"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="px-4 py-3.5 text-sm font-semibold text-slate-800 hover:bg-white"
+                  >
+                    {navAboutLabel}
+                  </a>
+                )}
+                {photoReviewsEnabled && (
+                  <a
+                    href="#photo-reviews"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="px-4 py-3.5 text-sm font-semibold text-slate-800 hover:bg-white"
+                  >
+                    {navPhotoLabel}
+                  </a>
+                )}
+                {communityEnabled && (
+                  <a
+                    href="#board"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="px-4 py-3.5 text-sm font-semibold text-slate-800 hover:bg-white"
+                  >
+                    {navCommunityLabel}
+                  </a>
+                )}
+                {config.sections.faq.enabled && (
+                  <a
+                    href="#faq"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="px-4 py-3.5 text-sm font-semibold text-slate-800 hover:bg-white"
+                  >
+                    FAQ
+                  </a>
+                )}
+              </nav>
+
+              {/* 로그인 / 회원가입 */}
+              <div className="space-y-2">
+                {customerSession ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setMyPageInitialView('benefits');
+                        setMyPageModalOpen(true);
+                      }}
+                      className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white py-3 text-xs font-bold text-slate-800"
+                    >
+                      <UserCheck className="h-4 w-4 text-blue-600" />
+                      <span>
+                        {customerSession.name} ({Number(customerSession.points || 0).toLocaleString()}P)
+                      </span>
+                    </button>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          setMyPageInitialView('password');
+                          setMyPageModalOpen(true);
+                        }}
+                        className="rounded-xl border border-slate-200 py-2.5 text-xs font-semibold text-slate-700"
+                      >
+                        {ui.editProfile}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          void handleCustomerLogout();
+                        }}
+                        className="rounded-xl border border-rose-200 bg-rose-50 py-2.5 text-xs font-semibold text-rose-600"
+                      >
+                        {ui.logout}
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        openCustomerLoginOrMyPage();
+                      }}
+                      className="rounded-xl border border-slate-300 bg-white py-3 text-xs font-bold text-slate-800"
+                    >
+                      {ui.login}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        openCustomerBenefitsOrRegister();
+                      }}
+                      className="rounded-xl bg-slate-900 py-3 text-xs font-bold text-white"
+                    >
+                      {ui.signup}
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* 전화 / 카톡 / 블로그 바로가기 */}
+              <div className="space-y-2 pt-1">
+                <a
+                  href={PHONE_TEL_URL}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-extrabold text-white shadow-sm"
+                  style={{ backgroundColor: primary }}
+                >
+                  <Phone className="h-4 w-4" />
+                  <span>{ui.callConsult} ({config.company.phone})</span>
+                </a>
+                <a
+                  href={KAKAO_CHAT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FEE500] py-3 text-xs font-extrabold text-[#191919] shadow-sm"
+                >
+                  <span>{ui.kakaoBtn}</span>
+                </a>
+                <a
+                  href={NAVER_BLOG_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#03C75A] py-3 text-xs font-extrabold text-white shadow-sm"
+                >
+                  <span>{ui.blogBtn}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* 장바구니 상품이 있을 때 화면 하단 플로팅 요약 바 (모바일/데스크톱 빠른 결제) */}
-      {totalCartCount > 0 && !cartDrawerOpen && !selectedProduct && (
-        <div className="fixed bottom-4 left-1/2 z-30 w-[calc(100%-2rem)] max-w-md -translate-x-1/2">
+      {totalCartCount > 0 && !cartDrawerOpen && !selectedProduct && !mobileMenuOpen && (
+        <div className="fixed bottom-20 left-1/2 z-30 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 sm:bottom-4">
           <button
             type="button"
             onClick={() => setCartDrawerOpen(true)}
@@ -3105,13 +3380,17 @@ export default function StorefrontStudio({
         />
       )}
 
-      {/* 우측 하단 빠른 상담 플로팅 버튼 (카톡 1:1 / 공식 블로그) */}
-      {!cartDrawerOpen && !selectedProduct && (
-        <div
-          className={`fixed right-4 z-30 flex flex-col gap-2 ${
-            totalCartCount > 0 ? 'bottom-24 sm:bottom-5' : 'bottom-5'
-          }`}
-        >
+      {/* PC 우측 하단 빠른 상담 플로팅 버튼 (전화 / 카톡 1:1 / 공식 블로그) */}
+      {!cartDrawerOpen && !selectedProduct && !mobileMenuOpen && (
+        <div className="fixed bottom-5 right-4 z-30 hidden flex-col gap-2 sm:flex">
+          <a
+            href={PHONE_TEL_URL}
+            className="inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 hover:opacity-95"
+            style={{ backgroundColor: primary }}
+          >
+            <Phone className="h-3.5 w-3.5" />
+            <span>{ui.callConsult}</span>
+          </a>
           <a
             href={KAKAO_CHAT_URL}
             target="_blank"
@@ -3127,6 +3406,28 @@ export default function StorefrontStudio({
             className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#03C75A] px-4 py-2.5 text-xs font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-95"
           >
             <span>{ui.floatingBlog}</span>
+          </a>
+        </div>
+      )}
+
+      {/* 모바일 하단 고정 전화 · 카카오톡 상담 바 (아이폰 노치·홈바 대응 safe-area) */}
+      {!cartDrawerOpen && !selectedProduct && !mobileMenuOpen && (
+        <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-slate-200 bg-white/95 px-3 pt-2.5 backdrop-blur-md safe-pb sm:hidden">
+          <a
+            href={PHONE_TEL_URL}
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl py-3 text-xs font-extrabold text-white shadow-sm active:scale-[0.99]"
+            style={{ backgroundColor: primary }}
+          >
+            <Phone className="h-4 w-4 shrink-0" />
+            <span>{ui.callConsult}</span>
+          </a>
+          <a
+            href={KAKAO_CHAT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#FEE500] py-3 text-xs font-extrabold text-[#191919] shadow-sm active:scale-[0.99]"
+          >
+            <span>{ui.floatingKakao}</span>
           </a>
         </div>
       )}

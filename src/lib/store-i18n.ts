@@ -64,6 +64,10 @@ export interface StoreUiText {
   faqKakaoBadge: string;
   faqKakaoTitle: string;
   faqKakaoCta: string;
+  callConsult: string;
+  menuOpen: string;
+  menuClose: string;
+  languageLabel: string;
   cartTitle: (count: number) => string;
   cartEmptyTitle: string;
   cartEmptyDesc: string;
@@ -162,6 +166,10 @@ export const STORE_UI_TEXT: Record<StoreLang, StoreUiText> = {
     faqKakaoBadge: '💬 100% 대표 직접 답변',
     faqKakaoTitle: '궁금하신 점이 있으신가요? 카톡으로 바로 물어보세요!',
     faqKakaoCta: '카카오톡 1:1 대표 상담하기',
+    callConsult: '전화 상담',
+    menuOpen: '메뉴 열기',
+    menuClose: '메뉴 닫기',
+    languageLabel: '언어 선택',
     cartTitle: (count) => `장바구니 (${count})`,
     cartEmptyTitle: '장바구니가 비어 있습니다.',
     cartEmptyDesc: '마음에 드는 상품을 담아 한 번에 주문해 보세요!',
@@ -258,6 +266,10 @@ export const STORE_UI_TEXT: Record<StoreLang, StoreUiText> = {
     faqKakaoBadge: '💬 100% Direct CEO Reply',
     faqKakaoTitle: 'Have questions? Ask the CEO directly on KakaoTalk!',
     faqKakaoCta: 'Chat 1:1 on KakaoTalk',
+    callConsult: 'Call CEO',
+    menuOpen: 'Open menu',
+    menuClose: 'Close menu',
+    languageLabel: 'Language',
     cartTitle: (count) => `Cart (${count})`,
     cartEmptyTitle: 'Your cart is empty.',
     cartEmptyDesc: 'Add your favorite tour programs to book them together!',
@@ -354,6 +366,10 @@ export const STORE_UI_TEXT: Record<StoreLang, StoreUiText> = {
     faqKakaoBadge: '💬 100% 代表亲自回复',
     faqKakaoTitle: '有疑问吗？欢迎通过KakaoTalk直接咨询！',
     faqKakaoCta: 'KakaoTalk 1对1 代表咨询',
+    callConsult: '电话咨询',
+    menuOpen: '打开菜单',
+    menuClose: '关闭菜单',
+    languageLabel: '选择语言',
     cartTitle: (count) => `购物车 (${count})`,
     cartEmptyTitle: '购物车为空。',
     cartEmptyDesc: '将心仪的行程加入购物车，一键统一预订吧！',
@@ -450,6 +466,10 @@ export const STORE_UI_TEXT: Record<StoreLang, StoreUiText> = {
     faqKakaoBadge: '💬 100% 代表が直接回答',
     faqKakaoTitle: '気になる点がありますか？カカオトークでお気軽にどうぞ！',
     faqKakaoCta: 'カカオトーク 1:1 代表相談',
+    callConsult: '電話相談',
+    menuOpen: 'メニューを開く',
+    menuClose: 'メニューを閉じる',
+    languageLabel: '言語選択',
     cartTitle: (count) => `カート (${count})`,
     cartEmptyTitle: 'カートは空です。',
     cartEmptyDesc: 'ご希望のツアーを追加してまとめてご予約ください。',
