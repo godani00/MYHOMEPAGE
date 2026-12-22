@@ -674,7 +674,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
           desc: 'Zero forced optional tours, zero guide/driver tips, zero mandatory shopping stops. Your pre-departure price is final.',
         },
         {
-          title: '100% Direct CEO Escort Airport to Airport',
+          title: '63-Country Travel Expert: Direct Planning, Escorting & Unmatched Experience',
           desc: 'Direct planning and escorting by a travel expert with 600+ flights across 63 countries — featuring optimal routes and authentic local restaurants tailored to Korean palates instead of tourist-trap package eateries.',
         },
         {
@@ -896,7 +896,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
           desc: '当地强制自费0%、导游司机小费0元、强制购物店0次，出发前确认的价格即为最终价格。',
         },
         {
-          title: '机场出发至返程 代表100%亲自同行',
+          title: '踏足63国旅行专家亲自策划、领队，呈现与众不同的体验',
           desc: '由踏足63国、飞行600余次的旅行专家亲自策划与领队，规划最优动线，摒弃团队定点餐厅，严选契合味蕾的地道本地美食，带来与众不同的体验。',
         },
         {
@@ -1118,7 +1118,7 @@ const LOCALE_CONTENT: Record<Exclude<StoreLang, 'ko'>, LocaleContent> = {
           desc: '強制オプション0%、チップ0円、義務ショッピング0回。出発前に確定した金額が最終金額です。',
         },
         {
-          title: '空港から帰国まで代表が100%直接同行',
+          title: '63ヵ国を旅した旅行専門家の企画・添乗、格別な体験を提供',
           desc: '63ヵ国・600便以上の飛行実績を持つ旅行専門家による直接企画と添乗、最適な移動動線に加え、パッケージ専用店ではない本場の厳選ローカルグルメで格別な体験を提供します。',
         },
         {
