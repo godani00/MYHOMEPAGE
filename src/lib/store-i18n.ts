@@ -61,6 +61,9 @@ export interface StoreUiText {
   storeAdminBtn: string;
   floatingKakao: string;
   floatingBlog: string;
+  faqKakaoBadge: string;
+  faqKakaoTitle: string;
+  faqKakaoCta: string;
   cartTitle: (count: number) => string;
   cartEmptyTitle: string;
   cartEmptyDesc: string;
@@ -156,6 +159,9 @@ export const STORE_UI_TEXT: Record<StoreLang, StoreUiText> = {
     storeAdminBtn: '스토어 관리',
     floatingKakao: '카톡 1:1 상담',
     floatingBlog: '공식 블로그',
+    faqKakaoBadge: '💬 100% 대표 직접 답변',
+    faqKakaoTitle: '궁금하신 점이 있으신가요? 카톡으로 바로 물어보세요!',
+    faqKakaoCta: '카카오톡 1:1 대표 상담하기',
     cartTitle: (count) => `장바구니 (${count})`,
     cartEmptyTitle: '장바구니가 비어 있습니다.',
     cartEmptyDesc: '마음에 드는 상품을 담아 한 번에 주문해 보세요!',
@@ -249,6 +255,9 @@ export const STORE_UI_TEXT: Record<StoreLang, StoreUiText> = {
     storeAdminBtn: 'Store Admin',
     floatingKakao: 'Kakao 1:1',
     floatingBlog: 'Official Blog',
+    faqKakaoBadge: '💬 100% Direct CEO Reply',
+    faqKakaoTitle: 'Have questions? Ask the CEO directly on KakaoTalk!',
+    faqKakaoCta: 'Chat 1:1 on KakaoTalk',
     cartTitle: (count) => `Cart (${count})`,
     cartEmptyTitle: 'Your cart is empty.',
     cartEmptyDesc: 'Add your favorite tour programs to book them together!',
@@ -342,6 +351,9 @@ export const STORE_UI_TEXT: Record<StoreLang, StoreUiText> = {
     storeAdminBtn: '后台管理',
     floatingKakao: 'Kakao 咨询',
     floatingBlog: '官方博客',
+    faqKakaoBadge: '💬 100% 代表亲自回复',
+    faqKakaoTitle: '有疑问吗？欢迎通过KakaoTalk直接咨询！',
+    faqKakaoCta: 'KakaoTalk 1对1 代表咨询',
     cartTitle: (count) => `购物车 (${count})`,
     cartEmptyTitle: '购物车为空。',
     cartEmptyDesc: '将心仪的行程加入购物车，一键统一预订吧！',
@@ -435,6 +447,9 @@ export const STORE_UI_TEXT: Record<StoreLang, StoreUiText> = {
     storeAdminBtn: 'ストア管理',
     floatingKakao: 'カカオ 1:1',
     floatingBlog: '公式ブログ',
+    faqKakaoBadge: '💬 100% 代表が直接回答',
+    faqKakaoTitle: '気になる点がありますか？カカオトークでお気軽にどうぞ！',
+    faqKakaoCta: 'カカオトーク 1:1 代表相談',
     cartTitle: (count) => `カート (${count})`,
     cartEmptyTitle: 'カートは空です。',
     cartEmptyDesc: 'ご希望のツアーを追加してまとめてご予約ください。',

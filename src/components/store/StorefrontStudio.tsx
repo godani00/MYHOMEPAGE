@@ -554,6 +554,7 @@ export default function StorefrontStudio({
   };
 
   const primary = config.brand.primaryColor || '#0f766e';
+  const KAKAO_CHAT_URL = 'https://pf.kakao.com/_xfxbkxaX/chat';
   const layoutStyle: StoreLayoutStyle = config.brand.layoutStyle || 'showroom';
   const photoReviewsEnabled = config.sections.photoReviews?.enabled !== false;
   const communityEnabled = config.sections.community?.enabled !== false;
@@ -1459,6 +1460,14 @@ export default function StorefrontStudio({
 
                 <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5 whitespace-nowrap">
                   {renderLanguageSwitcher('classic')}
+                  <a
+                    href={KAKAO_CHAT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-[#FEE500] px-3 py-1.5 text-xs font-bold text-[#191919] transition hover:brightness-95"
+                  >
+                    <span>{ui.floatingKakao}</span>
+                  </a>
                   <button
                     type="button"
                     onClick={() => setCartDrawerOpen(true)}
@@ -1551,6 +1560,14 @@ export default function StorefrontStudio({
                       className="inline-flex items-center gap-1.5 rounded-xl bg-white px-5 py-3 text-xs font-semibold text-slate-900 shadow hover:bg-slate-100 sm:text-sm"
                     >
                       {config.brand.ctaText} <ArrowRight className="h-4 w-4" />
+                    </a>
+                    <a
+                      href={KAKAO_CHAT_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#FEE500] px-5 py-3 text-xs font-bold text-[#191919] shadow transition hover:brightness-95 sm:text-sm"
+                    >
+                      <span>{ui.kakaoBtn}</span>
                     </a>
                   </div>
                 </div>
@@ -2719,6 +2736,23 @@ export default function StorefrontStudio({
                 );
               })}
             </div>
+
+            <div className="mt-10 rounded-3xl border border-slate-200 bg-slate-50 px-6 py-7 text-center shadow-xs">
+              <p className="text-xs font-bold" style={{ color: primary }}>
+                {ui.faqKakaoBadge}
+              </p>
+              <h3 className="mt-1.5 text-base font-bold text-slate-900 sm:text-lg">
+                {ui.faqKakaoTitle}
+              </h3>
+              <a
+                href={KAKAO_CHAT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-[#FEE500] px-6 py-3 text-sm font-extrabold text-[#191919] shadow-sm transition hover:-translate-y-0.5 hover:brightness-95"
+              >
+                <span>{ui.faqKakaoCta}</span>
+              </a>
+            </div>
           </section>
         )}
 
@@ -2777,7 +2811,7 @@ export default function StorefrontStudio({
                 )}
                 <div className="flex flex-wrap gap-1.5 pt-1 sm:justify-end">
                   <a
-                    href="https://pf.kakao.com/_xfxbkxaX/chat"
+                    href={KAKAO_CHAT_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="rounded-lg bg-[#FEE500] px-2.5 py-1 text-[11px] font-bold text-[#191919] transition hover:brightness-95"
@@ -3032,7 +3066,7 @@ export default function StorefrontStudio({
           }`}
         >
           <a
-            href="https://pf.kakao.com/_xfxbkxaX/chat"
+            href={KAKAO_CHAT_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#FEE500] px-4 py-2.5 text-xs font-extrabold text-[#191919] shadow-lg transition hover:-translate-y-0.5 hover:brightness-95"
