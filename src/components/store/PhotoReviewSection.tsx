@@ -21,6 +21,7 @@ import {
   StoreConfig,
   StoreLayoutStyle,
 } from '@/types/store';
+import { StoreLang, STORE_UI_TEXT } from '@/lib/store-i18n';
 
 interface PhotoReviewSectionProps {
   photoReviewsConfig?: StoreConfig['sections']['photoReviews'];
@@ -29,6 +30,7 @@ interface PhotoReviewSectionProps {
   brandName: string;
   layoutStyle: StoreLayoutStyle;
   showStudioIndex?: boolean;
+  lang?: StoreLang;
 }
 
 interface UnifiedPhotoReview {
@@ -53,7 +55,9 @@ export default function PhotoReviewSection({
   brandName,
   layoutStyle,
   showStudioIndex = false,
+  lang = 'ko',
 }: PhotoReviewSectionProps) {
+  const ui = STORE_UI_TEXT[lang];
   const [boardReviews, setBoardReviews] = useState<BoardPostItem[]>([]);
   const [likedIds, setLikedIds] = useState<Record<string, boolean>>({});
   const [localLikesOffset, setLocalLikesOffset] = useState<Record<string, number>>({});
@@ -332,7 +336,7 @@ export default function PhotoReviewSection({
             style={{ backgroundColor: primaryColor }}
           >
             <Camera className="h-4 w-4" />
-            <span>포토 후기 올리기</span>
+            <span>{ui.writePhotoReview}</span>
           </button>
         </div>
 
@@ -346,7 +350,7 @@ export default function PhotoReviewSection({
         {unifiedList.length === 0 ? (
           <div className="mt-8 rounded-3xl border border-dashed border-slate-200 bg-slate-50/70 py-14 text-center">
             <p className="text-sm font-medium text-slate-500">
-              아직 등록된 포토 리뷰가 없습니다. 첫 번째 포토 후기의 주인공이 되어보세요!
+              {ui.emptyPhotoReview}
             </p>
           </div>
         ) : (

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import StudioIndexBadge from '@/components/store/StudioIndexBadge';
 import { BoardPostItem, StoreConfig, StoreLayoutStyle } from '@/types/store';
+import { StoreLang, STORE_UI_TEXT } from '@/lib/store-i18n';
 
 interface StoreBoardSectionProps {
   primaryColor: string;
@@ -24,6 +25,7 @@ interface StoreBoardSectionProps {
   layoutStyle: StoreLayoutStyle;
   communityConfig?: StoreConfig['sections']['community'];
   showStudioIndex?: boolean;
+  lang?: StoreLang;
 }
 
 export default function StoreBoardSection({
@@ -32,7 +34,9 @@ export default function StoreBoardSection({
   layoutStyle,
   communityConfig,
   showStudioIndex = false,
+  lang = 'ko',
 }: StoreBoardSectionProps) {
+  const ui = STORE_UI_TEXT[lang];
   const [posts, setPosts] = useState<BoardPostItem[]>([]);
   const [activeTab, setActiveTab] = useState<'all' | 'free' | 'notice' | 'inquiry'>('all');
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -212,16 +216,16 @@ export default function StoreBoardSection({
       : 'border-t border-slate-200/80 bg-slate-50/70 py-16 sm:py-24';
 
   const tabs: { id: 'all' | 'free' | 'notice' | 'inquiry'; label: string }[] = [
-    { id: 'all', label: `전체 (${visiblePosts.length})` },
+    { id: 'all', label: `${ui.allTab} (${visiblePosts.length})` },
   ];
   if (enableFreeBoard) {
-    tabs.push({ id: 'free', label: `🗣️ 단골 자유게시판 (${freeCount})` });
+    tabs.push({ id: 'free', label: `${ui.freeTab} (${freeCount})` });
   }
   if (enableNotice) {
-    tabs.push({ id: 'notice', label: `📢 매장 공지사항 (${noticeCount})` });
+    tabs.push({ id: 'notice', label: `${ui.noticeTab} (${noticeCount})` });
   }
   if (enableQna) {
-    tabs.push({ id: 'inquiry', label: `💬 1:1 고객 문의 (${inquiryCount})` });
+    tabs.push({ id: 'inquiry', label: `${ui.inquiryTab} (${inquiryCount})` });
   }
 
   return (
@@ -269,7 +273,7 @@ export default function StoreBoardSection({
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-800 shadow-xs transition hover:bg-slate-50"
               >
                 <Users className="h-3.5 w-3.5" style={{ color: primaryColor }} />
-                <span>단골 자유글 쓰기</span>
+                <span>{ui.writePost}</span>
               </button>
             )}
             {enableQna && (
@@ -280,7 +284,7 @@ export default function StoreBoardSection({
                 style={{ backgroundColor: primaryColor }}
               >
                 <PenSquare className="h-3.5 w-3.5" />
-                <span>1:1 문의하기</span>
+                <span>{ui.writeInquiry}</span>
               </button>
             )}
           </div>
@@ -317,7 +321,7 @@ export default function StoreBoardSection({
         >
           {filtered.length === 0 ? (
             <div className="py-12 text-center text-sm text-slate-400">
-              등록된 게시글이 없습니다. 첫 번째 글을 남겨 단골분들과 소통해 보세요!
+              {ui.noPosts}
             </div>
           ) : (
             <div className="divide-y divide-slate-100">
@@ -353,19 +357,19 @@ export default function StoreBoardSection({
                               ) : (
                                 <Megaphone className="h-3 w-3" />
                               )}
-                              {post.is_pinned ? '필독공지' : '공지'}
+                              {post.is_pinned ? ui.pinnedNoticeBadge : ui.noticeBadge}
                             </span>
                           ) : isFree ? (
                             <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700">
-                              <Users className="h-3 w-3" /> 단골라운지
+                              <Users className="h-3 w-3" /> {ui.freeBadge}
                             </span>
                           ) : isAnswered ? (
                             <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-medium text-emerald-800">
-                              <CheckCircle2 className="h-3 w-3" /> 답변완료
+                              <CheckCircle2 className="h-3 w-3" /> {ui.answeredBadge}
                             </span>
                           ) : (
                             <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-800">
-                              <Clock className="h-3 w-3" /> 답변대기
+                              <Clock className="h-3 w-3" /> {ui.waitingBadge}
                             </span>
                           )}
 
@@ -381,12 +385,12 @@ export default function StoreBoardSection({
                             }`}
                           >
                             <MessageCircle className="h-3 w-3" />
-                            {commentCount > 0 ? `댓글 ${commentCount}` : '댓글 쓰기'}
+                            {commentCount > 0 ? ui.commentCount(commentCount) : ui.commentWrite}
                           </span>
                         </div>
 
                         <div className="mt-1 flex flex-wrap items-center gap-2.5 text-[11px] text-slate-400">
-                          <span>작성자: {post.author_name}</span>
+                          <span>{ui.authorLabel}: {post.author_name}</span>
                           <span>·</span>
                           <span>{new Date(post.created_at).toLocaleDateString('ko-KR')}</span>
                           {likeCount > 0 && (
