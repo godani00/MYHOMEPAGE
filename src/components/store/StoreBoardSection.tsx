@@ -287,6 +287,14 @@ export default function StoreBoardSection({
                 <span>{ui.writeInquiry}</span>
               </button>
             )}
+            <a
+              href="https://pf.kakao.com/_xfxbkxaX/chat"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#FEE500] px-4 py-2.5 text-xs font-bold text-[#191919] shadow-sm transition hover:brightness-95"
+            >
+              <span>{ui.kakaoBtn}</span>
+            </a>
           </div>
         </div>
 

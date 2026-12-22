@@ -557,6 +557,48 @@ export default function StorefrontStudio({
   const KAKAO_CHAT_URL = 'https://pf.kakao.com/_xfxbkxaX/chat';
   const NAVER_BLOG_URL = 'https://blog.naver.com/daifudaniel';
   const layoutStyle: StoreLayoutStyle = config.brand.layoutStyle || 'showroom';
+
+  const renderHeaderQuickLinks = (shape: 'rounded-lg' | 'rounded-full') => (
+    <>
+      <a
+        href={KAKAO_CHAT_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap ${shape} bg-[#FEE500] px-3 py-1.5 text-xs font-bold text-[#191919] transition hover:brightness-95`}
+      >
+        <span>{ui.floatingKakao}</span>
+      </a>
+      <a
+        href={NAVER_BLOG_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap ${shape} bg-[#03C75A] px-3 py-1.5 text-xs font-bold text-white transition hover:brightness-95`}
+      >
+        <span>{ui.floatingBlog}</span>
+      </a>
+    </>
+  );
+
+  const renderHeroQuickLinks = (shape: 'rounded-xl' | 'rounded-full') => (
+    <>
+      <a
+        href={KAKAO_CHAT_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`inline-flex items-center gap-1.5 ${shape} bg-[#FEE500] px-5 py-3 text-xs font-bold text-[#191919] shadow transition hover:brightness-95 sm:text-sm`}
+      >
+        <span>{ui.kakaoBtn}</span>
+      </a>
+      <a
+        href={NAVER_BLOG_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`inline-flex items-center gap-1.5 ${shape} bg-[#03C75A] px-5 py-3 text-xs font-bold text-white shadow transition hover:brightness-95 sm:text-sm`}
+      >
+        <span>{ui.blogBtn}</span>
+      </a>
+    </>
+  );
   const photoReviewsEnabled = config.sections.photoReviews?.enabled !== false;
   const communityEnabled = config.sections.community?.enabled !== false;
 
@@ -838,6 +880,7 @@ export default function StorefrontStudio({
 
                 <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
                   {renderLanguageSwitcher('minimal')}
+                  {renderHeaderQuickLinks('rounded-full')}
                   {renderAuthHeaderButtons('minimal')}
                   <button
                     type="button"
@@ -918,6 +961,7 @@ export default function StorefrontStudio({
                     >
                       {ui.couponBtnMinimal}
                     </button>
+                    {renderHeroQuickLinks('rounded-full')}
                   </div>
                 </div>
 
@@ -1158,6 +1202,7 @@ export default function StorefrontStudio({
 
                 <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
                   {renderLanguageSwitcher('beauty')}
+                  {renderHeaderQuickLinks('rounded-full')}
                   <button
                     type="button"
                     onClick={() => setCartDrawerOpen(true)}
@@ -1245,6 +1290,7 @@ export default function StorefrontStudio({
                       {config.brand.ctaText}
                       <ArrowRight className="h-4 w-4" />
                     </a>
+                    {renderHeroQuickLinks('rounded-full')}
                   </div>
                 </div>
               </div>
@@ -1461,22 +1507,7 @@ export default function StorefrontStudio({
 
                 <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5 whitespace-nowrap">
                   {renderLanguageSwitcher('classic')}
-                  <a
-                    href={KAKAO_CHAT_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-[#FEE500] px-3 py-1.5 text-xs font-bold text-[#191919] transition hover:brightness-95"
-                  >
-                    <span>{ui.floatingKakao}</span>
-                  </a>
-                  <a
-                    href={NAVER_BLOG_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-[#03C75A] px-3 py-1.5 text-xs font-bold text-white transition hover:brightness-95"
-                  >
-                    <span>{ui.floatingBlog}</span>
-                  </a>
+                  {renderHeaderQuickLinks('rounded-lg')}
                   <button
                     type="button"
                     onClick={() => setCartDrawerOpen(true)}
@@ -1570,22 +1601,7 @@ export default function StorefrontStudio({
                     >
                       {config.brand.ctaText} <ArrowRight className="h-4 w-4" />
                     </a>
-                    <a
-                      href={KAKAO_CHAT_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#FEE500] px-5 py-3 text-xs font-bold text-[#191919] shadow transition hover:brightness-95 sm:text-sm"
-                    >
-                      <span>{ui.kakaoBtn}</span>
-                    </a>
-                    <a
-                      href={NAVER_BLOG_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#03C75A] px-5 py-3 text-xs font-bold text-white shadow transition hover:brightness-95 sm:text-sm"
-                    >
-                      <span>{ui.blogBtn}</span>
-                    </a>
+                    {renderHeroQuickLinks('rounded-xl')}
                   </div>
                 </div>
               </div>
@@ -1816,6 +1832,7 @@ export default function StorefrontStudio({
 
                 <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
                   {renderLanguageSwitcher('editorial')}
+                  {renderHeaderQuickLinks('rounded-full')}
                   <button
                     type="button"
                     onClick={() => setCartDrawerOpen(true)}
@@ -1896,6 +1913,7 @@ export default function StorefrontStudio({
                 >
                   프라이빗 단골 혜택 받기
                 </button>
+                {renderHeroQuickLinks('rounded-full')}
               </div>
 
               <div
@@ -2118,6 +2136,7 @@ export default function StorefrontStudio({
 
                 <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
                   {renderLanguageSwitcher('showroom')}
+                  {renderHeaderQuickLinks('rounded-full')}
                   <button
                     type="button"
                     onClick={() => setCartDrawerOpen(true)}
@@ -2213,6 +2232,7 @@ export default function StorefrontStudio({
                       <Gift className="h-4 w-4 text-rose-500" />
                       단골 혜택 알림받기
                     </button>
+                    {renderHeroQuickLinks('rounded-xl')}
                   </div>
                 </div>
               </div>
