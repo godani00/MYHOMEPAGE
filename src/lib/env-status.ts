@@ -61,11 +61,20 @@ export function parseDotEnvFile(): Partial<EnvKeysConfig> & Record<string, strin
   }
 }
 
+export function normalizeSupabaseUrl(raw: string): string {
+  const trimmed = (raw || '').trim();
+  if (!trimmed) return '';
+  return trimmed
+    .replace(/\/(rest|auth|storage)\/v1\/?$/i, '')
+    .replace(/\/+$/, '');
+}
+
 export function getEffectiveEnvKeys(): EnvKeysConfig {
   const fileVars = parseDotEnvFile();
   return {
-    NEXT_PUBLIC_SUPABASE_URL:
-      fileVars.NEXT_PUBLIC_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '',
+    NEXT_PUBLIC_SUPABASE_URL: normalizeSupabaseUrl(
+      fileVars.NEXT_PUBLIC_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || ''
+    ),
     NEXT_PUBLIC_SUPABASE_ANON_KEY:
       fileVars.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '',
     SUPABASE_SERVICE_ROLE_KEY:
@@ -174,6 +183,8 @@ export function writeEnvLocalFile(newKeys: Partial<EnvKeysConfig>): EnvKeysConfi
     '# ====================================================================',
     '',
   ];
+
+  merged.NEXT_PUBLIC_SUPABASE_URL = normalizeSupabaseUrl(merged.NEXT_PUBLIC_SUPABASE_URL);
 
   if (existingGdrKey) {
     lines.push('# 0. GDR 가두리 본진 통합 연동 키 (단골 DB + 문자·카톡 CRM 자동 연결)');
